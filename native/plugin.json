@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "apiVersion": 1,
+  "id": "org.vofelo.anki",
+  "version": "1.0.0",
+  "name": "AnkiConnect",
+  "kind": "collection",
+  "runtime": "js",
+  "entry": "main.js",
+  "permissions": {
+    "origins": [
+      "http://127.0.0.1:8765"
+    ]
+  },
+  "settings": [
+    {
+      "key": "deck",
+      "label": "Deck",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "model",
+      "label": "Note type",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "front",
+      "label": "Front field",
+      "type": "text",
+      "required": false
+    },
+    {
+      "key": "back",
+      "label": "Back field",
+      "type": "text",
+      "required": false
+    }
+  ]
+}

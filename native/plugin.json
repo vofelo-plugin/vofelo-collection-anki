@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "apiVersion": 1,
   "id": "org.vofelo.anki",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "name": "AnkiConnect",
   "kind": "collection",
   "runtime": "js",
@@ -14,6 +14,16 @@
   },
   "settings": [
     {
+      "key": "template",
+      "label": "Template / 卡片模板",
+      "type": "enum",
+      "required": false,
+      "options": [
+        { "label": "VOFELO", "value": "vofelo" },
+        { "label": "Basic / 自定义", "value": "custom" }
+      ]
+    },
+    {
       "key": "deck",
       "label": "Deck",
       "type": "text",
@@ -21,19 +31,19 @@
     },
     {
       "key": "model",
-      "label": "Note type",
+      "label": "Custom note type / 自定义笔记类型",
       "type": "text",
       "required": false
     },
     {
       "key": "front",
-      "label": "Front field",
+      "label": "Custom front / 自定义正面",
       "type": "text",
       "required": false
     },
     {
       "key": "back",
-      "label": "Back field",
+      "label": "Custom back / 自定义背面",
       "type": "text",
       "required": false
     }

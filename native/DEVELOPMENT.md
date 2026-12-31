@@ -1,6 +1,8 @@
 # org.vofelo.anki
 
-When available, the selected translation’s optional `phonetic` and up to three `examples` follow the meaning on the back of the note. All text is escaped. The front and duplicate policy stay unchanged. No additional network lookup is made.
+With no model or field overrides, the first save creates the VOFELO note type in the selected existing deck. Its Word field stays first for duplicate detection. Definition, Senses, Phonetic, Audio, PhoneticUK, AudioUK, PhoneticUS, AudioUS, Examples, ExampleTranslations and Source are separate fields. Optional content is hidden when empty. Only inline base64 MP3 data is accepted, never a URL.
+
+An existing VOFELO note type is checked for compatible fields and never overwritten. Select Basic / 自定义 to use an existing model with two field names (default Basic, Front, Back). Old model or field overrides continue to activate this mode unless VOFELO is explicitly selected. No existing notes are migrated. Verify model creation and reuse, HTML escaping, missing fields and duplicate handling using a mock or disposable collection.
 
 The VOFELO v1 implementation lives under `native/`. The repository root retains the legacy Pot entry and settings. Keep releases for each format separate.
 

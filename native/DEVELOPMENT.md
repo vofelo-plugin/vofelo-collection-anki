@@ -1,5 +1,7 @@
 # org.vofelo.anki
 
+When available, the selected translation’s optional `phonetic` and up to three `examples` follow the meaning on the back of the note. All text is escaped. The front and duplicate policy stay unchanged. No additional network lookup is made.
+
 The VOFELO v1 implementation lives under `native/`. The repository root retains the legacy Pot entry and settings. Keep releases for each format separate.
 
 The collection export passes the supplied original and translation to AnkiConnect on loopback. OCR can supply an empty back. Configure an existing deck, note type and two distinct fields. Use canAddNotesWithErrorDetail for a read-only check. Test addNote and duplicate handling with a temporary collection or mock.

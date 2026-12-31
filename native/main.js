@@ -3,6 +3,17 @@ function asHtml(text) {
         .replace(/\r\n?|\n/g, "<br>");
 }
 
+function meaning(input) {
+    const sections = [asHtml(input.target)];
+    if (typeof input.phonetic === "string" && input.phonetic.trim())
+        sections.push(asHtml(input.phonetic.trim()));
+    if (Array.isArray(input.examples)) {
+        const lines = input.examples.filter(s => typeof s === "string" && s.trim()).slice(0, 3);
+        if (lines.length) sections.push(lines.map((s, i) => (i + 1) + ". " + asHtml(s.trim())).join("<br>"));
+    }
+    return sections.join("<br><br>");
+}
+
 function makeNote(config, input) {
     if (!input.source.trim() || typeof input.target !== "string") throw Error("Invalid note");
     const front = config.front?.trim() || "Front";
@@ -11,7 +22,7 @@ function makeNote(config, input) {
     return {
         deckName: config.deck?.trim() || "Default",
         modelName: config.model?.trim() || "Basic",
-        fields: { [front]: asHtml(input.source), [back]: asHtml(input.target) },
+        fields: { [front]: asHtml(input.source), [back]: meaning(input) },
         options: { allowDuplicate: false }
     };
 }

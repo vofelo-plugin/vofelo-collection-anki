@@ -89,7 +89,8 @@ function makeNote(config, input) {
     if (!input.source.trim() || typeof input.target !== "string") throw Error("Invalid note");
     const note = { deckName: config.deck?.trim() || "Default", options: { allowDuplicate: false } };
     const custom = config.model?.trim() || config.front?.trim() || config.back?.trim();
-    if (config.template === "vofelo" || (!config.template && (!custom || config.model?.trim() === modelName))) {
+    const automatic = !config.template || config.template === "auto";
+    if (config.template === "vofelo" || (automatic && (!custom || config.model?.trim() === modelName))) {
         return { ...note, modelName, ...wordFields(input) };
     }
     const front = config.front?.trim() || "Front";

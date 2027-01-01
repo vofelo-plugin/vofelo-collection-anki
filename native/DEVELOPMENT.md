@@ -1,5 +1,7 @@
 # org.vofelo.anki
 
+Version 1.3 declares the automatic template choice and Default deck in plugin.json. Automatic selection keeps legacy field overrides working. The three custom fields have conditional fallbacks only when using a custom note type.
+
 With no model or field overrides, the first save creates the VOFELO note type in the selected existing deck. Its Word field stays first for duplicate detection. Definition, Senses, Phonetic, Audio, PhoneticUK, AudioUK, PhoneticUS, AudioUS, Examples, ExampleTranslations and Source are separate fields. Optional content is hidden when empty. Only inline base64 MP3 data is accepted, never a URL.
 
 An existing VOFELO note type is checked for compatible fields and never overwritten. Select Basic / 自定义 to use an existing model with two field names (default Basic, Front, Back). Old model or field overrides continue to activate this mode unless VOFELO is explicitly selected. No existing notes are migrated. Verify model creation and reuse, HTML escaping, missing fields and duplicate handling using a mock or disposable collection.

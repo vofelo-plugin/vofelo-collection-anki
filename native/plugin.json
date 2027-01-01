@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "apiVersion": 1,
   "id": "org.vofelo.anki",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "name": "AnkiConnect",
   "kind": "collection",
   "runtime": "js",
@@ -18,7 +18,9 @@
       "label": "Template / 卡片模板",
       "type": "enum",
       "required": false,
+      "default": "auto",
       "options": [
+        { "label": "自动（默认 VOFELO）", "value": "auto" },
         { "label": "VOFELO", "value": "vofelo" },
         { "label": "Basic / 自定义", "value": "custom" }
       ]
@@ -26,6 +28,7 @@
     {
       "key": "deck",
       "label": "Deck",
+      "default": "Default",
       "type": "text",
       "required": false
     },
